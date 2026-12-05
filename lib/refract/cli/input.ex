@@ -3,6 +3,7 @@ defmodule Refract.CLI.Input do
 
   alias Refract.CLI.Opts
   alias Refract.CLI.Plugins
+  alias Refract.Reader.Lookup, as: ReaderLookup
   alias Refract.Shape
   alias Refract.Table.ColumnNames
 
@@ -111,7 +112,7 @@ defmodule Refract.CLI.Input do
   defp piped_text(text), do: text
 
   defp find_reader(path) do
-    with {:error, {:unsupported, extension}} <- Refract.Reader.for_path(path, Plugins.readers()),
+    with {:error, {:unsupported, extension}} <- ReaderLookup.for_path(path, Plugins.readers()),
          do: {:error, handle_no_reader(extension, Plugins.plugin_for(extension))}
   end
 

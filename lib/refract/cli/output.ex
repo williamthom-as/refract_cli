@@ -6,6 +6,7 @@ defmodule Refract.CLI.Output do
   alias Refract.CLI.Layout
   alias Refract.CLI.Opts
   alias Refract.CLI.Plugins
+  alias Refract.Writer.Lookup, as: WriterLookup
 
   @spec render(Refract.CLI.Command.result(), Ctx.t()) :: {:ok, 0 | 1} | {:error, String.t()}
 
@@ -91,7 +92,7 @@ defmodule Refract.CLI.Output do
   end
 
   defp find_writer(path) do
-    with {:error, {:unsupported, extension}} <- Refract.Writer.for_path(path, Plugins.writers()),
+    with {:error, {:unsupported, extension}} <- WriterLookup.for_path(path, Plugins.writers()),
          do: {:error, handle_no_writer(extension, Plugins.plugin_for(extension))}
   end
 
